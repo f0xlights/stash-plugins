@@ -1185,6 +1185,50 @@
 
     PluginApi.register.route(ROUTE_PATH, RenamerConfigPage);
 
+    function injectSceneToolsButton() {
+      if (document.getElementById("rou-scene-tools-entry")) return;
+      const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5"));
+      const sceneToolsHeading = headings.find(
+        (el) => el.textContent && el.textContent.trim() === "Scene Tools"
+      );
+      if (!sceneToolsHeading) return;
+
+      const sectionContainer =
+        sceneToolsHeading.parentElement &&
+        (sceneToolsHeading.parentElement.querySelector(".setting-group") ||
+          sceneToolsHeading.parentElement);
+      if (!sectionContainer) return;
+
+      const referenceRow = sectionContainer.querySelector(".setting");
+      const wrapper = document.createElement("div");
+      wrapper.id = "rou-scene-tools-entry";
+      wrapper.className = referenceRow ? referenceRow.className : "setting";
+
+      const inner = document.createElement("div");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary";
+      btn.textContent = "Renamer On Update";
+      btn.addEventListener("click", function () {
+        window.history.pushState({}, "", ROUTE_PATH);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      });
+
+      inner.appendChild(btn);
+      wrapper.appendChild(inner);
+      sectionContainer.appendChild(wrapper);
+    }
+
+    const observer = new MutationObserver(function () {
+      if (window.location.pathname.startsWith("/settings")) {
+        injectSceneToolsButton();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    if (window.location.pathname.startsWith("/settings")) {
+      injectSceneToolsButton();
+    }
+
     try {
       const NavLink =
         PluginApi.libraries &&

@@ -1,7 +1,7 @@
 name: renamerOnUpdate
 description: Rename/move filename based on a template.
 url: https://github.com/f0xlights/stash-plugins
-version: 2.7.0
+version: 2.7.1
 exec:
   - python
   - "{pluginDir}/renamerOnUpdate.py"
@@ -13,55 +13,42 @@ settings:
   enable_hook:
     displayName: Enable Hook (Auto-rename on Scene Update)
     type: BOOLEAN
-    default: true
   dry_run:
     displayName: Dry-Run Mode (Simulate without renaming files)
     type: BOOLEAN
-    default: false
   use_default_template:
     displayName: Use Default Filename Template
     type: BOOLEAN
-    default: false
   default_template:
     displayName: Default Filename Template
     type: STRING
-    default: "$year$ $femaleperformers$ - $studio$ - $title$"
   studio_templates:
     displayName: Studio Filename Templates (JSON)
     type: STRING
-    default: "{}"
   tag_templates:
     displayName: Tag Filename Templates (JSON)
     type: STRING
-    default: "{}"
   only_organized:
     displayName: Only Rename Organized Scenes
     type: BOOLEAN
-    default: false
   require_fields:
     displayName: Skip Rename When Required Fields Are Missing
     type: BOOLEAN
-    default: true
   filename_splitchar:
     displayName: Filename Space Replacement Character
     type: STRING
-    default: " "
   performer_splitchar:
     displayName: Performer Separator Character
     type: STRING
-    default: " "
   performer_limit:
     displayName: Max Performers in Filename
     type: NUMBER
-    default: 3
   performer_limit_keep:
     displayName: Keep First N Performers When Over Limit
     type: BOOLEAN
-    default: false
   squeeze_studio_names:
     displayName: Remove Spaces in Studio Names
     type: BOOLEAN
-    default: false
 hooks:
   - name: hook_rename
     description: Rename/move file when you update a scene.
