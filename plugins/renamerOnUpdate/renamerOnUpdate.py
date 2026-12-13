@@ -268,6 +268,7 @@ def graphql_getConfiguration():
                 general {
                     databasePath
                 }
+                plugins
             }
         }
     """
@@ -568,10 +569,16 @@ def extract_info(scene: dict, template: None):
     scene_information["performer_path"] = None
     if scene.get("performers"):
         perf_list = []
+        female_perf_list = []
+        male_perf_list = []
         perf_list_stashid = []
         perf_rating = {"0": []}
         perf_favorite = {"yes": [], "no": []}
         for perf in scene["performers"]:
+            if perf.get("gender") == "FEMALE":
+                female_perf_list.append(perf["name"])
+            elif perf.get("gender") == "MALE":
+                male_perf_list.append(perf["name"])
             if perf.get("gender"):
                 if perf["gender"] in PERFORMER_IGNOREGENDER:
                     continue
@@ -640,6 +647,13 @@ def extract_info(scene: dict, template: None):
                 log.LogInfo(f"Limited the amount of performer to {PERFORMER_LIMIT}")
                 perf_list = perf_list[0:PERFORMER_LIMIT]
         scene_information["performer"] = PERFORMER_SPLITCHAR.join(perf_list)
+        if len(female_perf_list) > PERFORMER_LIMIT:
+            female_perf_list = female_perf_list[0:PERFORMER_LIMIT] if PERFORMER_LIMIT_KEEP else []
+        if len(male_perf_list) > PERFORMER_LIMIT:
+            male_perf_list = male_perf_list[0:PERFORMER_LIMIT] if PERFORMER_LIMIT_KEEP else []
+        scene_information["femaleperformers"] = PERFORMER_SPLITCHAR.join(female_perf_list)
+        scene_information["femaleperformer"] = scene_information["femaleperformers"]
+        scene_information["maleperformers"] = PERFORMER_SPLITCHAR.join(male_perf_list)
         if perf_list:
             for p in perf_list:
                 for perf in scene["performers"]:
@@ -799,14 +813,14 @@ def remove_consecutive_nonword(text: str):
 
 
 def field_replacer(text: str, scene_information: dict):
-    field_found = re.findall(r"\$\w+", text)
+    field_found = re.findall(r"\$\w+\$?", text)
     result = text
     title = None
     replaced_word = ""
     if field_found:
         field_found.sort(key=len, reverse=True)
     for i in range(0, len(field_found)):
-        f = field_found[i].replace("$", "").strip("_")
+        f = field_found[i].strip("$").strip("_")
         # If $performer is before $title, prevent having duplicate text.
         if (
             f == "performer"
@@ -814,7 +828,7 @@ def field_replacer(text: str, scene_information: dict):
             and scene_information.get("performer")
         ):
             if (
-                field_found[i + 1] == "$title"
+                field_found[i + 1].rstrip("$") == "$title"
                 and scene_information.get("title")
                 and PREVENT_TITLE_PERF
             ):
@@ -825,7 +839,7 @@ def field_replacer(text: str, scene_information: dict):
                     log.LogDebug(
                         "Ignoring the performer field because it's already in start of title"
                     )
-                    result = result.replace("$performer", "")
+                    result = result.replace(field_found[i], "")
                     continue
         replaced_word = scene_information.get(f)
         if not replaced_word:
@@ -840,7 +854,7 @@ def field_replacer(text: str, scene_information: dict):
         if replaced_word == "":
             result = result.replace(field_found[i], replaced_word)
         else:
-            result = result.replace(f"${f}", replaced_word)
+            result = result.replace(field_found[i], replaced_word)
     return result, title
 
 
@@ -850,10 +864,10 @@ def makeFilename(scene_information: dict, query: str) -> str:
     if FILENAME_REPLACEWORDS:
         r = replace_text(r)
     if not t:
-        r = r.replace("$title", "")
+        r = r.replace("$title$", "").replace("$title", "")
     r = cleanup_text(r)
     if t:
-        r = r.replace("$title", t)
+        r = r.replace("$title$", t).replace("$title", t)
     # Replace spaces with splitchar
     r = r.replace(" ", FILENAME_SPLITCHAR)
     return r
@@ -861,13 +875,13 @@ def makeFilename(scene_information: dict, query: str) -> str:
 
 def makePath(scene_information: dict, query: str) -> str:
     new_filename = str(query)
-    new_filename = new_filename.replace("$performer", "$performer_path")
+    new_filename = new_filename.replace("$performer$", "$performer_path$").replace("$performer", "$performer_path")
     r, t = field_replacer(new_filename, scene_information)
     if not t:
-        r = r.replace("$title", "")
+        r = r.replace("$title$", "").replace("$title", "")
     r = cleanup_text(r)
     if t:
-        r = r.replace("$title", t)
+        r = r.replace("$title$", t).replace("$title", t)
     return r
 
 
@@ -1656,8 +1670,6 @@ if PLUGIN_ARGS:
             log.LogError("Script failed to change the value")
         exit_plugin("script finished")
 else:
-    if not config.enable_hook:
-        exit_plugin("Hook disabled")
     log.LogDebug("--Starting Hook 'Renamer'--")
     FRAGMENT_HOOK_TYPE = FRAGMENT["args"]["hookContext"]["type"]
     FRAGMENT_SCENE_ID = FRAGMENT["args"]["hookContext"]["id"]
@@ -1670,6 +1682,96 @@ LOGFILE = config.log_file
 
 STASH_CONFIG = graphql_getConfiguration()
 STASH_DATABASE = STASH_CONFIG["general"]["databasePath"]
+
+
+def _parse_json_setting(val, expected_type):
+    if isinstance(val, expected_type):
+        return val
+    if isinstance(val, str) and val.strip():
+        try:
+            parsed = json.loads(val)
+            if isinstance(parsed, expected_type):
+                return parsed
+        except Exception as err:
+            log.LogWarning(f"Invalid JSON in plugin setting: {err}")
+    return None
+
+
+def apply_stash_plugin_settings():
+    """Override config values with settings saved in Stash UI (configuration.plugins.renamerOnUpdate)."""
+    global DRY_RUN, DRY_RUN_FILE, LOGFILE
+    plugin_settings = (STASH_CONFIG.get("plugins") or {}).get("renamerOnUpdate") or {}
+    if not plugin_settings:
+        return
+
+    json_dict_keys = [
+        "studio_templates",
+        "tag_templates",
+        "p_studio_templates",
+        "p_tag_templates",
+        "p_path_templates",
+    ]
+    for key in json_dict_keys:
+        if key in plugin_settings:
+            parsed = _parse_json_setting(plugin_settings[key], dict)
+            if parsed is not None:
+                setattr(config, key, parsed)
+
+    json_list_keys = ["performer_ignoreGender", "performer_sortGender"]
+    for key in json_list_keys:
+        if key in plugin_settings:
+            parsed = _parse_json_setting(plugin_settings[key], list)
+            if parsed is not None:
+                setattr(config, key, parsed)
+
+    scalar_keys = [
+        "enable_hook",
+        "dry_run",
+        "use_default_template",
+        "default_template",
+        "p_use_default_template",
+        "p_default_template",
+        "filename_splitchar",
+        "performer_splitchar",
+        "performer_limit",
+        "performer_limit_keep",
+        "performer_sort",
+        "only_organized",
+        "require_fields",
+        "squeeze_studio_names",
+        "lowercase_Filename",
+        "titlecase_Filename",
+        "prevent_title_performer",
+        "prepositions_removal",
+        "date_format",
+        "duration_format",
+        "rating_format",
+        "tags_splitchar",
+        "log_file",
+        "dry_run_append",
+    ]
+    for key in scalar_keys:
+        if key in plugin_settings and plugin_settings[key] is not None:
+            val = plugin_settings[key]
+            if key == "performer_limit":
+                try:
+                    val = int(val)
+                except Exception:
+                    continue
+            setattr(config, key, val)
+
+    DRY_RUN = bool(config.dry_run)
+    LOGFILE = config.log_file
+    if LOGFILE:
+        DRY_RUN_FILE = os.path.join(
+            os.path.dirname(LOGFILE), "renamerOnUpdate_dryrun.txt"
+        )
+
+
+apply_stash_plugin_settings()
+
+if not PLUGIN_ARGS and not config.enable_hook:
+    exit_plugin("Hook disabled")
 
 # READING CONFIG
 
