@@ -61,12 +61,21 @@ and configure the plugin before running it :exclamation: _**
 
 ## Installation (via manager)
 
-- Go to Settings > Plugins
-- Find **Available Plugins** and expand the package called **Community (stable)**.
-- Select `renamerOnUpdate` and click **Install**
+- In StashApp, go to **Settings > Plugins > Available Plugins > Add Source** and add:
+  ```text
+  https://f0xlights.github.io/stash-plugins/main/index.yml
+  ```
+- Expand the source, select `renamerOnUpdate`, and click **Install**.
+- Reload StashApp in your browser.
 
-**_ :exclamation: Make sure to copy `renamerOnUpdate_config.py` to `config.py`
-and configure the plugin before running it :exclamation: _**
+## Web UI Configuration (Recommended)
+
+You can configure `renamerOnUpdate` directly inside StashApp's web interface without editing `config.py`:
+
+- Click **Renamer Config** in the top navigation bar (or open `/plugin/renamerOnUpdate`).
+- **Studio Templates**: pick any Stash studio (searchable), build your filename template with clickable variable chips (`$year$`, `$femaleperformers$`, `$maleperformers$`, `$performer$`, `$studio$`, `$parent_studio$`, `$studio_family$`, `$title$`, `$date$`, `$height$`, `$resolution$`, etc.), and test it with **Live Preview** against sample data or real Stash scenes.
+- Both `$var$` (e.g. `$year$ $femaleperformers$ - $studio$ - $title$`) and `$var` (e.g. `$year $performer - $title`) syntaxes are supported.
+- **Tag Templates**, **Default Template**, and **General Settings** (`enable_hook`, `dry_run`, `only_organized`, `require_fields`, `performer_limit`, etc.) are also persisted directly in Stash (`Settings > Plugins > renamerOnUpdate`).
 
 ## Usage
 

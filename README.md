@@ -1,24 +1,27 @@
-# Template for creating Stash plugins source index
+# stash-plugins
 
-This template allows you to create a new repository with a few clicks with preconfigured GitHub action to publish your plugins source index. 
-_This assumes you already know how to create plugins for Stash. If you don't, first read [this](https://docs.stashapp.cc/in-app-manual/plugins/#creating-plugins)._
+Repository personale di plugin per [StashApp](https://stashapp.cc/).
 
-## How to use it?
+## Plugin inclusi
 
-1. Click **Use this template** > **Create a new repository**. 
-1. Choose a repository name and click **Create repository**.
-1. Open **Settings** and head to **Pages**.
-1. Under Build and deployment select the Source as GitHub Actions.
+- **[renamerOnUpdate](plugins/renamerOnUpdate/README.md)**: rinomina e sposta i file delle scene in base a template configurabili per Studio, Tag o Default, con interfaccia di configurazione integrata direttamente nella UI web di StashApp.
 
-Now add your plugins to [plugins](/plugins) directory and they will be automatically published to the source index.
+## Importare su StashApp (Plugin Source)
 
-Source index URL: [`https://<your-username>.github.io/<repository-name>/main/index.yml`](https://<your-username>.github.io/<repository-name>/main/index.yml)
+1. Su GitHub, abilita **GitHub Pages** su questa repository:
+   - Vai su **Settings → Pages** (`https://github.com/f0xlights/stash-plugins/settings/pages`).
+   - Sotto **Build and deployment → Source**, seleziona **GitHub Actions**.
+   - *(Nota: sugli account GitHub Free, GitHub Pages è disponibile solo per repository pubbliche; con GitHub Pro/Enterprise funziona anche su repository private).*
+2. Su StashApp, vai su **Settings → Plugins → Available Plugins → Add Source** e incolla questo link:
 
-## Share your plugins
+```text
+https://f0xlights.github.io/stash-plugins/main/index.yml
+```
 
-- [Create a new topic](https://discourse.stashapp.cc/t/-/33) for your plugin on the community forum.
-- [Add your source index to the list](https://discourse.stashapp.cc/t/-/122) on the Stash community forum.
+3. Salva la sorgente, espandila e installa **renamerOnUpdate**.
 
-## License
+## Configurazione rapida via Web UI
 
-The default license is set to [AGPL-3.0](/LICENCE). Before publishing any plugins you can change it.
+Una volta installato e ricaricato StashApp:
+- Clicca su **Renamer Config** nella barra di navigazione in alto (oppure apri `/plugin/renamerOnUpdate`).
+- Seleziona uno **Studio** di Stash, componi il template usando le variabili cliccabili (es. `$year$ $femaleperformers$ - $studio$ - $title$`), verifica l'anteprima live e salva.
