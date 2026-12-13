@@ -5,53 +5,53 @@
   const ROUTE_PATH = "/plugin/renamerOnUpdate";
 
   const TEMPLATE_VARIABLES = [
-    { token: "$year$", label: "Anno", example: "2024", desc: "Anno di uscita della scena (4 cifre)" },
-    { token: "$date$", label: "Data", example: "2024-05-20", desc: "Data completa YYYY-MM-DD" },
-    { token: "$date_format$", label: "Data formattata", example: "2024-05-20", desc: "Data secondo date_format" },
-    { token: "$femaleperformers$", label: "Performer Donne", example: "Eva Lovia", desc: "Solo performer di genere FEMALE" },
-    { token: "$maleperformers$", label: "Performer Uomini", example: "Johnny Sins", desc: "Solo performer di genere MALE" },
-    { token: "$performer$", label: "Performer (Tutti)", example: "Eva Lovia Johnny Sins", desc: "Tutti i performer (rispetta limite e filtri)" },
-    { token: "$studio$", label: "Studio", example: "Brazzers", desc: "Nome dello studio della scena" },
-    { token: "$parent_studio$", label: "Studio Genitore", example: "MindGeek", desc: "Nome dello studio genitore" },
-    { token: "$studio_family$", label: "Studio Family", example: "MindGeek", desc: "Studio genitore se presente, altrimenti studio" },
-    { token: "$title$", label: "Titolo", example: "Her Fantasy Ball", desc: "Titolo della scena" },
-    { token: "$studio_code$", label: "Codice Studio", example: "BZ-1234", desc: "Codice scena dello studio" },
-    { token: "$height$", label: "Altezza", example: "1080p", desc: "Risoluzione verticale (720p, 1080p, 4k...)" },
-    { token: "$resolution$", label: "Risoluzione", example: "HD", desc: "SD / HD / UHD / VERTICAL" },
-    { token: "$video_codec$", label: "Codec Video", example: "H264", desc: "Codec video in maiuscolo" },
-    { token: "$audio_codec$", label: "Codec Audio", example: "AAC", desc: "Codec audio in maiuscolo" },
-    { token: "$duration$", label: "Durata", example: "1845", desc: "Durata in secondi o secondo duration_format" },
+    { token: "$year$", label: "Year", example: "2024", desc: "Scene release year (4 digits)" },
+    { token: "$date$", label: "Date", example: "2024-05-20", desc: "Full date YYYY-MM-DD" },
+    { token: "$date_format$", label: "Formatted Date", example: "2024-05-20", desc: "Date formatted using date_format" },
+    { token: "$femaleperformers$", label: "Female Performers", example: "Eva Lovia", desc: "Only FEMALE performers" },
+    { token: "$maleperformers$", label: "Male Performers", example: "Johnny Sins", desc: "Only MALE performers" },
+    { token: "$performer$", label: "Performers (All)", example: "Eva Lovia Johnny Sins", desc: "All performers (respects limit & filters)" },
+    { token: "$studio$", label: "Studio", example: "Brazzers", desc: "Scene studio name" },
+    { token: "$parent_studio$", label: "Parent Studio", example: "MindGeek", desc: "Parent studio name" },
+    { token: "$studio_family$", label: "Studio Family", example: "MindGeek", desc: "Parent studio if present, otherwise studio" },
+    { token: "$title$", label: "Title", example: "Her Fantasy Ball", desc: "Scene title" },
+    { token: "$studio_code$", label: "Studio Code", example: "BZ-1234", desc: "Studio scene code" },
+    { token: "$height$", label: "Height", example: "1080p", desc: "Video height (720p, 1080p, 4k...)" },
+    { token: "$resolution$", label: "Resolution", example: "HD", desc: "SD / HD / UHD / VERTICAL" },
+    { token: "$video_codec$", label: "Video Codec", example: "H264", desc: "Uppercase video codec" },
+    { token: "$audio_codec$", label: "Audio Codec", example: "AAC", desc: "Uppercase audio codec" },
+    { token: "$duration$", label: "Duration", example: "1845", desc: "Duration in seconds or duration_format" },
     { token: "$bitrate$", label: "Bitrate", example: "8.5", desc: "Bitrate in Mbps" },
-    { token: "$rating$", label: "Valutazione", example: "80", desc: "Rating della scena (con rating_format)" },
-    { token: "$tags$", label: "Tag", example: "Blowjob Facial", desc: "Tag della scena uniti da tags_splitchar" },
-    { token: "$movie_title$", label: "Titolo Film", example: "Big Buck", desc: "Nome del film associato" },
-    { token: "$movie_year$", label: "Anno Film", example: "2024", desc: "Anno del film associato" },
-    { token: "$movie_scene$", label: "Scena Film", example: "scene 1", desc: "Indice scena nel film" },
-    { token: "$oshash$", label: "OSHash", example: "8e245d9679d31e12", desc: "OpenSubtitles hash del file" },
-    { token: "$checksum$", label: "Checksum", example: "a1b2c3d4", desc: "MD5 checksum del file" },
-    { token: "$stashid_scene$", label: "StashID Scena", example: "uuid", desc: "Primo StashID della scena" },
-    { token: "$stashid_performer$", label: "StashID Performer", example: "uuid", desc: "StashID dei performer" },
+    { token: "$rating$", label: "Rating", example: "80", desc: "Scene rating (with rating_format)" },
+    { token: "$tags$", label: "Tags", example: "Blowjob Facial", desc: "Scene tags joined by tags_splitchar" },
+    { token: "$movie_title$", label: "Movie Title", example: "Big Buck", desc: "Linked movie/group name" },
+    { token: "$movie_year$", label: "Movie Year", example: "2024", desc: "Linked movie/group year" },
+    { token: "$movie_scene$", label: "Movie Scene", example: "scene 1", desc: "Scene index in movie" },
+    { token: "$oshash$", label: "OSHash", example: "8e245d9679d31e12", desc: "File OpenSubtitles hash" },
+    { token: "$checksum$", label: "Checksum", example: "a1b2c3d4", desc: "File MD5 checksum" },
+    { token: "$stashid_scene$", label: "Scene StashID", example: "uuid", desc: "First StashID of the scene" },
+    { token: "$stashid_performer$", label: "Performer StashID", example: "uuid", desc: "StashIDs of performers" },
   ];
 
   const PRESET_EXAMPLES = [
     {
-      name: "Anno + Female Performers + Studio + Titolo",
+      name: "Year + Female Performers + Studio + Title",
       template: "$year$ $femaleperformers$ - $studio$ - $title$",
     },
     {
-      name: "[Studio] Data opzionale + Female Performers + Titolo",
+      name: "[Studio] Optional Date + Female Performers + Title",
       template: "[$studio$] {$date$ - }$femaleperformers$ - $title$",
     },
     {
-      name: "Data + Performer + Titolo [Studio]",
+      name: "Date + Performer + Title [Studio]",
       template: "$date$ $performer$ - $title$ [$studio$]",
     },
     {
-      name: "Anno + Titolo + Qualità",
+      name: "Year + Title + Quality",
       template: "$year$ $title$ [$height$]",
     },
     {
-      name: "Studio Family + Anno + Female Performers + Titolo",
+      name: "Studio Family + Year + Female Performers + Title",
       template: "$studio_family$ - $year$ - $femaleperformers$ - $title$",
     },
   ];
@@ -121,7 +121,7 @@
         femaleperformers: "Eva Lovia",
         maleperformers: "Johnny Sins",
         performer: "Eva Lovia",
-        studio: settings.squeeze_studio_names ? "Brazzers" : "Brazzers",
+        studio: "Brazzers",
         parent_studio: "MindGeek",
         studio_family: "MindGeek",
         title: "Her Fantasy Ball",
@@ -288,7 +288,8 @@
       .rou-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
       .rou-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
       .rou-field label { font-weight: 600; font-size: 13px; color: #cbd5e1; }
-      .rou-input, .rou-select { background: rgba(0,0,0,0.25); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); border-radius: 5px; padding: 8px 10px; font-size: 14px; width: 100%; }
+      .rou-input, .rou-select { background-color: #1a242e; color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); border-radius: 5px; padding: 8px 10px; font-size: 14px; width: 100%; }
+      .rou-select option { background-color: #1a242e; color: #f8fafc; }
       .rou-input:focus, .rou-select:focus { outline: none; border-color: #4c9aff; }
       .rou-btn { border: none; border-radius: 5px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
       .rou-btn-primary { background: #2563eb; color: #fff; }
@@ -421,7 +422,7 @@
 
           setSampleScenes((data.findScenes && data.findScenes.scenes) || []);
         } catch (err) {
-          setStatusMsg({ type: "err", text: `Errore caricamento: ${err.message}` });
+          setStatusMsg({ type: "err", text: `Failed to load configuration: ${err.message}` });
         } finally {
           setLoading(false);
         }
@@ -450,10 +451,10 @@
           setSettings(payload);
           setStatusMsg({
             type: "ok",
-            text: "Configurazione salvata in Stash! Le modifiche sono attive immediatamente.",
+            text: "Configuration saved in Stash! Changes are active immediately.",
           });
         } catch (err) {
-          setStatusMsg({ type: "err", text: `Errore salvataggio: ${err.message}` });
+          setStatusMsg({ type: "err", text: `Failed to save: ${err.message}` });
         } finally {
           setSaving(false);
         }
@@ -483,7 +484,7 @@
         if (!name || !tpl) {
           setStatusMsg({
             type: "err",
-            text: "Seleziona o inserisci uno Studio e un Template valido.",
+            text: "Please select or enter a Studio and a valid Template.",
           });
           return;
         }
@@ -505,7 +506,7 @@
         if (!name || !tpl) {
           setStatusMsg({
             type: "err",
-            text: "Inserisci un nome Tag e un Template valido.",
+            text: "Please enter a Tag name and a valid Template.",
           });
           return;
         }
@@ -546,11 +547,11 @@
         e(
           "div",
           { className: "rou-card" },
-          e("h5", { style: { marginTop: 0 } }, "Variabili disponibili (clicca per inserire)"),
+          e("h5", { style: { marginTop: 0 } }, "Available Variables (click to insert)"),
           e(
             "p",
             { className: "rou-muted" },
-            "Supporta sia la sintassi $variabile$ che $variabile. Racchiudi tra { ... } i gruppi opzionali (es. {[$studio$] }{$year$ - }$title$) per rimuovere i separatori se il campo è vuoto."
+            "Supports both $variable$ and $variable syntax. Wrap optional groups in { ... } (e.g. {[$studio$] }{$year$ - }$title$) to remove separators when a field is empty."
           ),
           e(
             "div",
@@ -562,7 +563,7 @@
                   key: v.token,
                   type: "button",
                   className: "rou-chip",
-                  title: `${v.label}: ${v.desc} (es. ${v.example})`,
+                  title: `${v.label}: ${v.desc} (e.g. ${v.example})`,
                   onClick: () => insertTokenAtCursor(v.token, currentVal, setter, refObj),
                 },
                 `${v.token} (${v.example})`
@@ -573,10 +574,10 @@
               {
                 type: "button",
                 className: "rou-chip",
-                title: "Gruppo opzionale: rimuove il contenuto se la variabile è vuota",
+                title: "Optional group: removes content if the inner variable is empty",
                 onClick: () => insertTokenAtCursor("{$date$ - }", currentVal, setter, refObj),
               },
-              "{$date$ - } (opzionale)"
+              "{$date$ - } (optional)"
             )
           )
         );
@@ -585,11 +586,11 @@
         e(
           "div",
           { className: "rou-card" },
-          e("h5", { style: { marginTop: 0 } }, "Anteprima Nome File & Esempi Rapidi"),
+          e("h5", { style: { marginTop: 0 } }, "Filename Live Preview & Quick Examples"),
           e(
             "div",
             { className: "rou-field" },
-            e("label", null, "Testa su una scena di Stash (opzionale):"),
+            e("label", null, "Test against a scene from Stash (optional):"),
             e(
               "select",
               {
@@ -597,21 +598,21 @@
                 value: selectedSceneId,
                 onChange: (ev) => setSelectedSceneId(ev.target.value),
               },
-              e("option", { value: "" }, "-- Dati di esempio (Eva Lovia / Brazzers / 2024) --"),
+              e("option", { value: "" }, "-- Sample Data (Eva Lovia / Brazzers / 2024) --"),
               sampleScenes.map((sc) =>
                 e(
                   "option",
                   { key: sc.id, value: sc.id },
-                  `[${sc.id}] ${sc.studio ? sc.studio.name : "No Studio"} - ${sc.title || "(Senza titolo)"}`
+                  `[${sc.id}] ${sc.studio ? sc.studio.name : "No Studio"} - ${sc.title || "(Untitled)"}`
                 )
               )
             )
           ),
-          e("div", { className: "rou-preview-box" }, previewOutput || "(template vuoto)"),
+          e("div", { className: "rou-preview-box" }, previewOutput || "(empty template)"),
           e(
             "div",
             { style: { marginTop: "14px" } },
-            e("div", { className: "rou-muted", style: { marginBottom: "6px" } }, "Esempi pronti (clicca per applicare):"),
+            e("div", { className: "rou-muted", style: { marginBottom: "6px" } }, "Quick presets (click to apply):"),
             e(
               "div",
               { className: "rou-chip-grid" },
@@ -632,7 +633,7 @@
         );
 
       if (loading) {
-        return e("div", { className: "rou-container" }, e("p", null, "Caricamento configurazione renamerOnUpdate..."));
+        return e("div", { className: "rou-container" }, e("p", null, "Loading renamerOnUpdate configuration..."));
       }
 
       return e(
@@ -644,11 +645,11 @@
           e(
             "div",
             null,
-            e("h2", { style: { margin: 0 } }, "renamerOnUpdate — Configurazione Template"),
+            e("h2", { style: { margin: 0 } }, "renamerOnUpdate — Template Configuration"),
             e(
               "div",
               { className: "rou-muted" },
-              "Crea template personalizzati per Studio, Tag o Default direttamente dall'interfaccia web di StashApp."
+              "Create custom filename templates by Studio, Tag, or Default directly from StashApp."
             )
           ),
           e(
@@ -659,7 +660,7 @@
               disabled: saving,
               onClick: () => saveAllSettings(),
             },
-            saving ? "Salvataggio..." : "Salva Tutto"
+            saving ? "Saving..." : "Save All"
           )
         ),
 
@@ -680,7 +681,7 @@
               className: `rou-tab-btn ${activeTab === "studios" ? "active" : ""}`,
               onClick: () => setActiveTab("studios"),
             },
-            `Template per Studio (${Object.keys(studioTemplates).length})`
+            `Studio Templates (${Object.keys(studioTemplates).length})`
           ),
           e(
             "button",
@@ -689,7 +690,7 @@
               className: `rou-tab-btn ${activeTab === "tags" ? "active" : ""}`,
               onClick: () => setActiveTab("tags"),
             },
-            `Template per Tag (${Object.keys(tagTemplates).length})`
+            `Tag Templates (${Object.keys(tagTemplates).length})`
           ),
           e(
             "button",
@@ -698,7 +699,7 @@
               className: `rou-tab-btn ${activeTab === "default" ? "active" : ""}`,
               onClick: () => setActiveTab("default"),
             },
-            "Template Default"
+            "Default Template"
           ),
           e(
             "button",
@@ -707,7 +708,7 @@
               className: `rou-tab-btn ${activeTab === "settings" ? "active" : ""}`,
               onClick: () => setActiveTab("settings"),
             },
-            "Impostazioni Generali"
+            "General Settings"
           )
         ),
 
@@ -718,18 +719,18 @@
             e(
               "div",
               { className: "rou-card" },
-              e("h4", { style: { marginTop: 0 } }, "Nuovo / Modifica Template per Studio"),
+              e("h4", { style: { marginTop: 0 } }, "Add / Edit Studio Template"),
               e(
                 "div",
                 { className: "rou-grid-2" },
                 e(
                   "div",
                   { className: "rou-field" },
-                  e("label", null, "Cerca Studio in Stash"),
+                  e("label", null, "Search Stash Studio"),
                   e("input", {
                     type: "text",
                     className: "rou-input",
-                    placeholder: "Filtra studio per nome...",
+                    placeholder: "Filter studio by name...",
                     value: studioFilter,
                     onChange: (ev) => setStudioFilter(ev.target.value),
                   })
@@ -737,7 +738,7 @@
                 e(
                   "div",
                   { className: "rou-field" },
-                  e("label", null, "Seleziona Studio"),
+                  e("label", null, "Select Studio"),
                   e(
                     "select",
                     {
@@ -764,19 +765,19 @@
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Nome Studio (puoi anche scriverlo manualmente)"),
+                e("label", null, "Studio Name (or type manually)"),
                 e("input", {
                   type: "text",
                   className: "rou-input",
                   value: selectedStudio,
                   onChange: (ev) => setSelectedStudio(ev.target.value),
-                  placeholder: "Es. Brazzers",
+                  placeholder: "e.g. Brazzers",
                 })
               ),
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Template Nome File"),
+                e("label", null, "Filename Template"),
                 e("input", {
                   ref: studioInputRef,
                   type: "text",
@@ -793,7 +794,7 @@
                   className: "rou-btn rou-btn-primary",
                   onClick: handleAddOrUpdateStudioTemplate,
                 },
-                "Aggiungi / Aggiorna Template Studio"
+                "Add / Update Studio Template"
               )
             ),
             renderVariablePalette(studioTemplateInput, setStudioTemplateInput, studioInputRef),
@@ -801,9 +802,9 @@
             e(
               "div",
               { className: "rou-card" },
-              e("h4", { style: { marginTop: 0 } }, "Template per Studio Configurati"),
+              e("h4", { style: { marginTop: 0 } }, "Configured Studio Templates"),
               Object.keys(studioTemplates).length === 0
-                ? e("p", { className: "rou-muted" }, "Nessun template per studio configurato.")
+                ? e("p", { className: "rou-muted" }, "No studio templates configured yet.")
                 : e(
                     "table",
                     { className: "rou-table" },
@@ -815,7 +816,7 @@
                         null,
                         e("th", null, "Studio"),
                         e("th", null, "Template"),
-                        e("th", { style: { width: "160px" } }, "Azioni")
+                        e("th", { style: { width: "160px" } }, "Actions")
                       )
                     ),
                     e(
@@ -841,7 +842,7 @@
                                   setStudioTemplateInput(tpl);
                                 },
                               },
-                              "Modifica"
+                              "Edit"
                             ),
                             e(
                               "button",
@@ -850,7 +851,7 @@
                                 className: "rou-btn rou-btn-danger",
                                 onClick: () => handleDeleteStudioTemplate(stName),
                               },
-                              "Elimina"
+                              "Delete"
                             )
                           )
                         )
@@ -867,26 +868,26 @@
             e(
               "div",
               { className: "rou-card" },
-              e("h4", { style: { marginTop: 0 } }, "Template per Tag (Priorità più alta rispetto a Studio)"),
+              e("h4", { style: { marginTop: 0 } }, "Tag Templates (Higher priority than Studio)"),
               e(
                 "div",
                 { className: "rou-grid-2" },
                 e(
                   "div",
                   { className: "rou-field" },
-                  e("label", null, "Nome Tag Stash"),
+                  e("label", null, "Stash Tag Name"),
                   e("input", {
                     type: "text",
                     className: "rou-input",
                     value: tagNameInput,
                     onChange: (ev) => setTagNameInput(ev.target.value),
-                    placeholder: "Es. JAV o !1. Western",
+                    placeholder: "e.g. JAV or !1. Western",
                   })
                 ),
                 e(
                   "div",
                   { className: "rou-field" },
-                  e("label", null, "Template Nome File"),
+                  e("label", null, "Filename Template"),
                   e("input", {
                     ref: tagInputRef,
                     type: "text",
@@ -903,7 +904,7 @@
                   className: "rou-btn rou-btn-primary",
                   onClick: handleAddOrUpdateTagTemplate,
                 },
-                "Aggiungi / Aggiorna Template Tag"
+                "Add / Update Tag Template"
               )
             ),
             renderVariablePalette(tagTemplateInput, setTagTemplateInput, tagInputRef),
@@ -911,9 +912,9 @@
             e(
               "div",
               { className: "rou-card" },
-              e("h4", { style: { marginTop: 0 } }, "Template per Tag Configurati"),
+              e("h4", { style: { marginTop: 0 } }, "Configured Tag Templates"),
               Object.keys(tagTemplates).length === 0
-                ? e("p", { className: "rou-muted" }, "Nessun template per tag configurato.")
+                ? e("p", { className: "rou-muted" }, "No tag templates configured yet.")
                 : e(
                     "table",
                     { className: "rou-table" },
@@ -925,7 +926,7 @@
                         null,
                         e("th", null, "Tag"),
                         e("th", null, "Template"),
-                        e("th", { style: { width: "160px" } }, "Azioni")
+                        e("th", { style: { width: "160px" } }, "Actions")
                       )
                     ),
                     e(
@@ -951,7 +952,7 @@
                                   setTagTemplateInput(tpl);
                                 },
                               },
-                              "Modifica"
+                              "Edit"
                             ),
                             e(
                               "button",
@@ -960,7 +961,7 @@
                                 className: "rou-btn rou-btn-danger",
                                 onClick: () => handleDeleteTagTemplate(tName),
                               },
-                              "Elimina"
+                              "Delete"
                             )
                           )
                         )
@@ -977,7 +978,7 @@
             e(
               "div",
               { className: "rou-card" },
-              e("h4", { style: { marginTop: 0 } }, "Template Default (usato se nessun Tag o Studio corrisponde)"),
+              e("h4", { style: { marginTop: 0 } }, "Default Template (used when no Tag or Studio matches)"),
               e(
                 "div",
                 { className: "rou-field" },
@@ -991,7 +992,7 @@
                       setSettings({ ...settings, use_default_template: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Abilita Template Default"
+                  "Enable Default Template"
                 )
               ),
               e(
@@ -1022,7 +1023,7 @@
           e(
             "div",
             { className: "rou-card" },
-            e("h4", { style: { marginTop: 0 } }, "Impostazioni Generali & Performer"),
+            e("h4", { style: { marginTop: 0 } }, "General & Performer Settings"),
             e(
               "div",
               { className: "rou-grid-2" },
@@ -1039,7 +1040,7 @@
                       setSettings({ ...settings, enable_hook: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Enable Hook (rinomina automaticamente al salvataggio scena)"
+                  "Enable Hook (auto-rename on scene update)"
                 )
               ),
               e(
@@ -1055,7 +1056,7 @@
                       setSettings({ ...settings, dry_run: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Dry-Run Mode (simula senza rinominare i file)"
+                  "Dry-Run Mode (simulate without renaming files)"
                 )
               ),
               e(
@@ -1071,7 +1072,7 @@
                       setSettings({ ...settings, only_organized: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Solo scene 'Organized'"
+                  "Only rename 'Organized' scenes"
                 )
               ),
               e(
@@ -1087,7 +1088,7 @@
                       setSettings({ ...settings, require_fields: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Salta rinomina se mancano campi obbligatori fuori da {}"
+                  "Skip rename when required fields outside {} are missing"
                 )
               ),
               e(
@@ -1103,7 +1104,7 @@
                       setSettings({ ...settings, squeeze_studio_names: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Rimuovi spazi dai nomi Studio (es. RealityKings)"
+                  "Remove spaces in studio names (e.g. RealityKings)"
                 )
               ),
               e(
@@ -1119,13 +1120,13 @@
                       setSettings({ ...settings, performer_limit_keep: ev.target.checked }),
                     style: { marginRight: "8px" },
                   }),
-                  "Mantieni i primi N performer se oltre il limite"
+                  "Keep first N performers when over limit"
                 )
               ),
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Separatore spazi nel nome file (filename_splitchar)"),
+                e("label", null, "Filename space replacement (filename_splitchar)"),
                 e("input", {
                   type: "text",
                   className: "rou-input",
@@ -1137,7 +1138,7 @@
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Separatore tra Performer (performer_splitchar)"),
+                e("label", null, "Performer separator (performer_splitchar)"),
                 e("input", {
                   type: "text",
                   className: "rou-input",
@@ -1149,7 +1150,7 @@
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Limite massimo Performer (performer_limit)"),
+                e("label", null, "Max performers in filename (performer_limit)"),
                 e("input", {
                   type: "number",
                   className: "rou-input",
@@ -1161,7 +1162,7 @@
               e(
                 "div",
                 { className: "rou-field" },
-                e("label", null, "Ordinamento Performer (performer_sort)"),
+                e("label", null, "Performer sorting (performer_sort)"),
                 e(
                   "select",
                   {
@@ -1193,21 +1194,26 @@
       );
       if (!sceneToolsHeading) return;
 
-      const sectionContainer =
-        sceneToolsHeading.parentElement &&
-        (sceneToolsHeading.parentElement.querySelector(".setting-group") ||
-          sceneToolsHeading.parentElement);
-      if (!sectionContainer) return;
+      const parentSection = sceneToolsHeading.parentElement;
+      if (!parentSection) return;
 
-      const referenceRow = sectionContainer.querySelector(".setting");
-      const wrapper = document.createElement("div");
+      const existingBtn = parentSection.querySelector("button, a.btn");
+      if (!existingBtn) return;
+
+      const referenceRow = existingBtn.closest(".setting") || existingBtn.parentElement;
+      const targetList = referenceRow && referenceRow.parentElement;
+      if (!targetList) return;
+
+      const wrapper = referenceRow.cloneNode(false);
       wrapper.id = "rou-scene-tools-entry";
-      wrapper.className = referenceRow ? referenceRow.className : "setting";
 
-      const inner = document.createElement("div");
+      const inner = existingBtn.parentElement && existingBtn.parentElement !== referenceRow
+        ? existingBtn.parentElement.cloneNode(false)
+        : document.createElement("div");
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn btn-primary";
+      btn.className = existingBtn.className || "btn btn-primary";
       btn.textContent = "Renamer On Update";
       btn.addEventListener("click", function () {
         window.history.pushState({}, "", ROUTE_PATH);
@@ -1216,7 +1222,7 @@
 
       inner.appendChild(btn);
       wrapper.appendChild(inner);
-      sectionContainer.appendChild(wrapper);
+      targetList.appendChild(wrapper);
     }
 
     const observer = new MutationObserver(function () {
@@ -1227,37 +1233,6 @@
     observer.observe(document.body, { childList: true, subtree: true });
     if (window.location.pathname.startsWith("/settings")) {
       injectSceneToolsButton();
-    }
-
-    try {
-      const NavLink =
-        PluginApi.libraries &&
-        PluginApi.libraries.ReactRouterDOM &&
-        PluginApi.libraries.ReactRouterDOM.NavLink;
-
-      PluginApi.patch.after("MainNavBar.MenuItems", function (props) {
-        const linkEl = NavLink
-          ? e(
-              NavLink,
-              {
-                to: ROUTE_PATH,
-                className: "nav-link",
-                activeClassName: "active",
-              },
-              "Renamer Config"
-            )
-          : e(
-              "a",
-              {
-                href: ROUTE_PATH,
-                className: "nav-link",
-              },
-              "Renamer Config"
-            );
-        return [props.children, linkEl];
-      });
-    } catch (_err) {
-      // Fallback: route /plugin/renamerOnUpdate remains directly accessible
     }
   }
 
