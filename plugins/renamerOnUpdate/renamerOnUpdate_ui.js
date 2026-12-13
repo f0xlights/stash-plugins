@@ -1200,27 +1200,28 @@
       const existingBtn = parentSection.querySelector("button, a.btn");
       if (!existingBtn) return;
 
-      const referenceRow = existingBtn.closest(".setting") || existingBtn.parentElement;
+      const baseEl = existingBtn.closest("a") || existingBtn;
+      const referenceRow = baseEl.closest(".setting") || baseEl.parentElement;
       const targetList = referenceRow && referenceRow.parentElement;
       if (!targetList) return;
 
-      const wrapper = referenceRow.cloneNode(false);
+      const wrapper = document.createElement("div");
       wrapper.id = "rou-scene-tools-entry";
+      wrapper.className = referenceRow.className || "setting";
 
-      const inner = existingBtn.parentElement && existingBtn.parentElement !== referenceRow
-        ? existingBtn.parentElement.cloneNode(false)
-        : document.createElement("div");
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = existingBtn.className || "btn btn-primary";
-      btn.textContent = "Renamer On Update";
-      btn.addEventListener("click", function () {
+      const inner = document.createElement("div");
+      const linkBtn = document.createElement("a");
+      linkBtn.href = ROUTE_PATH;
+      linkBtn.className = existingBtn.className || "btn btn-primary";
+      linkBtn.textContent = "Renamer On Update";
+      linkBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
         window.history.pushState({}, "", ROUTE_PATH);
         window.dispatchEvent(new PopStateEvent("popstate"));
       });
 
-      inner.appendChild(btn);
+      inner.appendChild(linkBtn);
       wrapper.appendChild(inner);
       targetList.appendChild(wrapper);
     }
